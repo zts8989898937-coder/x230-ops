@@ -17,6 +17,7 @@
 import argparse
 import json
 import os
+import pwd
 import re
 import shutil
 import socket
@@ -27,6 +28,10 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HOME = os.path.expanduser("~")
+if not os.path.exists(f"{HOME}/.config/secrets/wordpress.app"):
+    _pw_home = pwd.getpwuid(os.getuid()).pw_dir
+    if os.path.exists(f"{_pw_home}/.config/secrets/wordpress.app"):
+        HOME = _pw_home
 PROXY = "http://127.0.0.1:7897"
 WP_CREDS = f"{HOME}/.config/secrets/wordpress.app"
 

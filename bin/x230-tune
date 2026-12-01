@@ -108,10 +108,10 @@ def apply(no_docker=False, aggressive=False):
         actions.append(f"清 Chromium 缓存目录 {cleaned} 个（登录态保留）")
 
     # 5) swappiness
-    if before["swappiness"] > 100:
-        sh("sudo sysctl -w vm.swappiness=100")
-        sh("printf 'vm.swappiness=100\\n' | sudo tee /etc/sysctl.d/90-x230.conf >/dev/null")
-        actions.append(f"vm.swappiness {before['swappiness']} → 100（已持久化）")
+    if before["swappiness"] > 120:
+        sh("sudo sysctl -w vm.swappiness=120")
+        sh("printf 'vm.swappiness=120\\n' | sudo tee /etc/sysctl.d/90-x230.conf >/dev/null")
+        actions.append(f"vm.swappiness {before['swappiness']} → 120（已持久化）")
 
     # 6) 空跑的 docker
     if not no_docker and before["docker_containers"] in ("0", "0\n", ""):
