@@ -1,6 +1,6 @@
 # x230-ops — 一台 12 年老笔记本上的自托管运维工具箱
 
-> 硬件：ThinkPad X230（i5-3230M / 7.6G RAM / 240G SSD / zram）
+> 硬件：ThinkPad X230（i5-3230M / 16G RAM / 240G SSD / zram）
 > 角色：7×24 常驻，跑自建 Agent 服务、AI CLI 网关、邮件与站点健康巡检。
 
 这个仓库收录了我日常使用的运维工具。每个脚本可以独立阅读，依赖和部署条件见下表。
@@ -19,12 +19,16 @@
 
 - **巡检**｜按自己的环境配置 `bin/infra-check` 中的检查目标，再运行脚本。`--json` 输出结构化结果，`--quiet` 只显示异常项，`--push` 使用环境中的通知配置。退出码 `0` 表示通过，`1` 表示有告警，`2` 表示 SSH 或代理检查失败。
 - **系统维护**｜`bin/x230-tune` 默认进行审计。`--apply` 会执行系统改动，`--aggressive` 会额外清理 pacman 缓存。应用前请检查脚本中的机器和服务假设。维护范围包括日志空间、崩溃转储、缓存、内核参数与资源上限。
-- **CLI 网关**｜`bin/agy-bridge` 提供 `GET /v1/models` 和 `POST /v1/chat/completions`。默认监听回环地址。每次请求调用一次 `agy -p`，可使用 SSE 返回整段回答。对话上下文由调用端随请求提供。
+- **CLI 网关**｜`bin/agy-bridge` 提供 `GET /v1/models`、`POST /v1/chat/completions`、`GET /v1/usage` 与 `/usage` 看板，支持基于 `stream-json` 的增量 SSE、Bearer 鉴权、进程预热池以及 `--conversation` 会话复用。
 - **WordPress 发布**｜`bin/wp-post` 读取 Markdown 文件和本机的应用密码配置。默认建立草稿，显式指定 `--status publish` 时才公开发布。
 
 ## 许可
 
 [MIT](LICENSE)
+
+## 2026-12-14 更新
+
+升级 `bin/agy-bridge`（支持增量 SSE、预热池、Bearer 鉴权与 `/usage` 用量看板），并更新 `bin/x230-tune` 的 16GB RAM + zram `vm.swappiness` 校验阈值。
 
 ## 2026-11-18 公开版更新
 
